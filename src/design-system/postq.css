@@ -87,6 +87,13 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* Form controls get the smoothing set explicitly, not just inherited: some
+   WebKit builds draw button/input text with subpixel AA otherwise, which
+   reads heavier — the cabinet does the same. */
+.rd-page :where(button, input, textarea, select) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 /* ─── Semantic tokens — dark ────────────────────────────────────────────────── */
 html[data-rd-theme='dark'] .rd-page {

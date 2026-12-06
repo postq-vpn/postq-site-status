@@ -51,6 +51,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" href="/fonts/gteestiprodisplay_bold.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/fonts/gteestiprodisplay_regular.woff2" as="font" type="font/woff2" crossOrigin="" />
+        {/* Medium is above the fold too (the header's «Войти», the hero button): without
+            the preload it arrived after the first paint and the header shifted by 3px. */}
+        <link rel="preload" href="/fonts/gteestiprodisplay_medium.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Sets data-rd-theme on <html> before the first paint, so there is no light→dark flash.
             Same storage key as postq.space, but a different origin: the choice isn't shared. */}
         <script dangerouslySetInnerHTML={{ __html: RD_THEME_INIT_SCRIPT }} />

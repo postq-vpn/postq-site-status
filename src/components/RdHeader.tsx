@@ -35,7 +35,7 @@ function smoothScrollTo(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
 }
 
 const LOGIN_URL = 'https://web.postq.space'
-const LOGIN_CLASS = 'rounded-[15px] bg-[var(--rd-action)] px-6 py-3 text-[16px] font-medium leading-5 text-[var(--rd-on-action)] transition-colors hover:bg-[var(--rd-action-hover)]'
+const LOGIN_CLASS = 'bg-[var(--rd-action)] px-6 py-3 text-[16px] font-medium leading-5 text-[var(--rd-on-action)] transition-colors hover:bg-[var(--rd-action-hover)]'
 /* Every frosted layer here also gets will-change: backdrop-filter. Chrome
    otherwise re-composites the blur a frame or two late whenever layers are
    rebuilt (theme switch, preloader leaving, dropdown opening), and the bar
@@ -87,13 +87,13 @@ export default function RdHeader() {
       <div className="relative isolate mx-auto max-w-[1472px] sm:p-4">
         {/* Background lives on its own layer: a backdrop-filter on an ancestor
             would stop the dropdown's own blur from seeing the page. */}
-        <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 hidden rounded-[25px] sm:block bg-[var(--rd-nav-bg)] ${RD_GLASS}`} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden rounded-[25px] sm:block sm:rd-liquid-glass lg:rounded-full" />
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-12">
             {/* Same markup as postq-site's logo pill, minus its «Назад» slot (the
                 status site is a single page): on phones a 56px-tall pill with
                 15.665px padding, the wordmark clipped to its full 129px. */}
-            <a href={RD_HOME} aria-label="PostqVPN — на главную" className={`shrink-0 ${RD_PILL} flex h-14 items-center rounded-[25px] px-[15.665px] sm:h-auto sm:px-0`}>
+            <a href={RD_HOME} aria-label="PostqVPN — на главную" className={`shrink-0 ${RD_PILL} flex h-14 items-center rounded-full px-[15.665px] sm:h-auto sm:px-0`}>
               <span className="block h-[26px] w-[129px] overflow-hidden sm:h-[31px] sm:w-auto">
                 <RdImg name="nav-logo" width={154} height={31} className="block h-[26px] w-auto max-w-none sm:h-[31px]" />
               </span>
@@ -144,7 +144,8 @@ export default function RdHeader() {
           <div className="flex items-center gap-3">
             <RdThemeToggle className="hidden sm:flex" />
             {/* Language switch (globe-1..3 icons) is in the design but hidden until there's more than Russian. */}
-            <a href={LOGIN_URL} className={`hidden sm:block ${LOGIN_CLASS}`}>
+            {/* In the bar: a full pill, like the bar itself (design-system README, "Floating surfaces"). */}
+            <a href={LOGIN_URL} className={`hidden rounded-full sm:block ${LOGIN_CLASS}`}>
               Войти
             </a>
             <button
@@ -175,7 +176,7 @@ export default function RdHeader() {
             ))}
             {/* Phones only: the bar has no room for these, so they live here. */}
             <div className="mt-2 flex items-center gap-3 sm:hidden">
-              <a href={LOGIN_URL} className={`flex-1 text-center ${LOGIN_CLASS}`}>
+              <a href={LOGIN_URL} className={`flex-1 rounded-[15px] text-center ${LOGIN_CLASS}`}>
                 Войти
               </a>
               <RdThemeToggle />

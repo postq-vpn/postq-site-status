@@ -74,13 +74,16 @@ html[data-rd-theme='dark'] .rd-page {
 
 /* ─── Liquid glass (phones), the same as the cabinet's .rd-liquid-glass ─────── */
 /* Copied from postq-site's app/globals.css — keep the two in sync.
-   Clear, heavily blurred and saturated, with a thin specular edge. A utility so
+   A half-opaque tint over a short 8px blur (the page shows through as shapes,
+   text and icons stay legible over anything) with a thin specular edge; in the
+   dark theme the edge is half as bright, so it doesn't read as an outline.
+   Same values as the cabinet and servix. A utility so
    it takes variants: the header uses it as max-sm:rd-liquid-glass (on wider
    screens its pieces sit inside the one frosted bar). */
 @utility rd-liquid-glass {
-  background: rgba(255, 255, 255, 0.36);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -88,11 +91,11 @@ html[data-rd-theme='dark'] .rd-page {
     0 8px 32px rgba(0, 0, 0, 0.12);
   will-change: backdrop-filter;
   html[data-rd-theme='dark'] & {
-    background: rgba(40, 40, 44, 0.4);
-    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(40, 40, 44, 0.5);
+    border-color: rgba(255, 255, 255, 0.06);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.02),
       0 8px 32px rgba(0, 0, 0, 0.4);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
