@@ -9,7 +9,7 @@ import type { ServerStatus } from '../../app/api/status/route'
 // (the CDN hostname only lives in its SNI, which /api/v1/proxies doesn't expose).
 const CDN_ORIGIN_MAP: Record<number, string> = {
   1: 'se4.postq.space', // 188.72.103.3, SNI cdn-se4.postq.space
-  2: 'pl1.postq.space', // cdn-pl1.postq.space
+  2: 'fi2.postq.space', // cdn-fi2.postq.space
   3: 'de2.postq.space', // cdn-de2.postq.space
   4: 'de4.postq.space', // cdn-de4.postq.space
   5: 'se3.postq.space', // cdn-se3.postq.space
