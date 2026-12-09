@@ -1,9 +1,11 @@
 import { cdnLabel, overrideCdnServers } from './cdn-override'
 import { getDailyHistory, getIncidents, type HistoryByName, type Incident } from './history-db'
-import { fetchServices, fetchXrayServers, isHiddenServer, type ServerStatus } from './xray'
+import { fetchAllXrayServers, fetchServices, isHiddenServer, type ServerStatus } from './xray'
 
 export interface StatusSnapshot {
   servers: ServerStatus[]
+  /** Monitored but kept off the page (isHiddenServer) — only /api/status lists them. */
+  hiddenServers: ServerStatus[]
   services: ServerStatus[]
   checkedAt: number
 }
@@ -18,12 +20,14 @@ let cached: StatusSnapshot | null = null
 let inFlight: Promise<StatusSnapshot> | null = null
 
 async function loadSnapshot(): Promise<StatusSnapshot> {
-  const [servers, services] = await Promise.all([
-    fetchXrayServers({ cache: 'no-store' }),
+  const [all, services] = await Promise.all([
+    fetchAllXrayServers({ cache: 'no-store' }),
     fetchServices().catch(() => [] as ServerStatus[]),
   ])
+  const servers = all.filter((s) => !isHiddenServer(s.name))
+  const hiddenServers = all.filter((s) => isHiddenServer(s.name))
   await overrideCdnServers(servers)
-  return { servers, services, checkedAt: Date.now() }
+  return { servers, hiddenServers, services, checkedAt: Date.now() }
 }
 
 export function getStatusSnapshot(): Promise<StatusSnapshot> {

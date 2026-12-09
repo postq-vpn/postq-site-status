@@ -11,7 +11,10 @@ export interface ServerStatus {
 const IPV4_RE = /^\d{1,3}(\.\d{1,3}){3}$/
 
 /** Hosts that are in the subscription but deliberately left off the status
- *  page (and out of the sampler, the public /api/status counts and incidents). */
+ *  page (and out of the sampler, the public /api/status counts and incidents).
+ *  /api/status still lists them under `hiddenServers` for monitoring
+ *  (Reshala's Telegram report), separate from `servers` so the page and the
+ *  postq.space widget never show them. */
 export function isHiddenServer(name: string): boolean {
   return name.includes('Обратный VPN')
 }
@@ -34,7 +37,13 @@ function normalize(data: any[]): ServerStatus[] {
   }))
 }
 
+/** Visible servers only — what the page, the sampler and the public counts use. */
 export async function fetchXrayServers(fetchInit: RequestInit = { cache: 'no-store' }): Promise<ServerStatus[]> {
+  return (await fetchAllXrayServers(fetchInit)).filter((s) => !isHiddenServer(s.name))
+}
+
+/** Every server xray-checker monitors, hidden ones included (see isHiddenServer). */
+export async function fetchAllXrayServers(fetchInit: RequestInit = { cache: 'no-store' }): Promise<ServerStatus[]> {
   const user = process.env.XRAY_CHECKER_USER
   const pass = process.env.XRAY_CHECKER_PASS
   const baseUrl = process.env.XRAY_CHECKER_URL
@@ -53,7 +62,7 @@ export async function fetchXrayServers(fetchInit: RequestInit = { cache: 'no-sto
     })
     if (!res.ok) throw new Error(`xray-checker returned ${res.status}`)
     const json = await res.json()
-    return normalize(json.data ?? json).filter((s) => !isHiddenServer(s.name))
+    return normalize(json.data ?? json)
   } catch (err) {
     console.error('[xray]', err)
     return []
